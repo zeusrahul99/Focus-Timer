@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Productivity App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<!-- Presentation Slides Container -->
+<div id="slidesContainer" class="slides-container">
+    
+    <!-- Slide 1: Welcome -->
+    <div class="slide slide-1 active">
+        <div class="slide-content-left">
+            <h1>Welcome to Pomodoro Productivity App</h1>
+            <p class="subtitle">Master Your Time, Boost Your Productivity</p>
+            <button class="slide-nav-btn next-btn">Next</button>
+        </div>
+        <div class="slide-content-right"></div>
+    </div>
+
+    <!-- Slide 2: What is Pomodoro -->
+    <div class="slide slide-2">
+        <div class="slide-content-left">
+            <h2>What is the Pomodoro Technique?</h2>
+            <p>A time management method that uses a timer to break work into focused intervals of 25 minutes of work followed by 5-minute breaks.</p>
+            <div class="pomodoro-steps">
+                <div class="step">
+                    <h3>1. Work</h3>
+                    <p>Focus for 25 minutes</p>
+                </div>
+                <div class="step">
+                    <h3>2. Break</h3>
+                    <p>Rest for 5 minutes</p>
+                </div>
+                <div class="step">
+                    <h3>3. Repeat</h3>
+                    <p>Build momentum</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-content-right"></div>
+        <div class="slide-controls">
+            <button class="slide-nav-btn prev-btn">Previous</button>
+            <button class="slide-nav-btn next-btn">Next</button>
+        </div>
+    </div>
+
+    <!-- Slide 3: Key Features -->
+    <div class="slide slide-3">
+        <div class="slide-content-left">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <h3>⏱️ Focus Timer</h3>
+                    <p>Customizable work and break intervals</p>
+                </div>
+                <div class="feature">
+                    <h3>✅ Task Management</h3>
+                    <p>Track tasks by category and priority</p>
+                </div>
+                <div class="feature">
+                    <h3>📊 Statistics</h3>
+                    <p>Monitor your productivity streaks</p>
+                </div>
+                <div class="feature">
+                    <h3>🔔 Notifications</h3>
+                    <p>Audio alerts when sessions end</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-content-right"></div>
+        <div class="slide-controls">
+            <button class="slide-nav-btn prev-btn">Previous</button>
+            <button class="slide-nav-btn next-btn">Next</button>
+        </div>
+    </div>
+
+    <!-- Slide 4: How It Works -->
+    <div class="slide slide-4">
+        <div class="slide-content-left">
+            <h2>How It Works</h2>
+            <div class="how-it-works">
+                <div class="step-box">
+                    <div class="step-number"></div>
+                    <h3>1.Add Tasks</h3>
+                    <p>Create tasks and set priorities</p>
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box">
+                    <div class="step-number"></div>
+                    <h3>2.Start Timer</h3>
+                    <p>Begin a 25-minute focus session</p>
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box">
+                    <div class="step-number"></div>
+                    <h3>3.Take Breaks</h3>
+                    <p>Enjoy a 5-minute break</p>
+                </div>
+                <div class="arrow"></div>
+                <div class="step-box">
+                    <div class="step-number"></div>
+                    <h3>4.Track Progress</h3>
+                    <p>Watch your stats grow</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-content-right"></div>
+        <div class="slide-controls">
+            <button class="slide-nav-btn prev-btn">Previous</button>
+            <button class="slide-nav-btn next-btn">Next</button>
+        </div>
+    </div>
+
+    <!-- Slide 5: Benefits -->
+    <div class="slide slide-5">
+        <div class="slide-content-left">
+            <h2>Benefits of Pomodoro Technique</h2>
+            <div class="benefits-list">
+                <div class="benefit">
+                    <span class="benefit-icon">🎯</span>
+                    <h3>Better Focus</h3>
+                    <p>Work in focused 25-minute blocks</p>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">⚡</span>
+                    <h3>Increased Productivity</h3>
+                    <p>Complete more tasks in less time</p>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">😌</span>
+                    <h3>Reduced Burnout</h3>
+                    <p>Regular breaks prevent exhaustion</p>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">📈</span>
+                    <h3>Track Progress</h3>
+                    <p>Visualize your productivity growth</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-content-right"></div>
+        <div class="slide-controls">
+            <button class="slide-nav-btn prev-btn">Previous</button>
+            <button id="launchAppBtn" class="btn-start-app">Launch App</button>
+        </div>
+    </div>
+</div>
+
+<!-- Login Page -->
+<div id="loginPage" class="login-container" style="display: none;">
+    <div class="login-box">
+        <div class="profile-image">
+            <div class="avatar-placeholder">👤</div>
+        </div>
+        <h1>Welcome Back</h1>
+        <p class="login-subtitle">Sign in to your account</p>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email or Username</label>
+                <input type="text" id="email" name="email" placeholder="Enter email or username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+            </div>
+            
+            <button type="submit" class="btn-login">Sign In</button>
+        </form>
+
+        <div class="divider">OR</div>
+
+        <button id="googleSignInBtn" class="btn-google">
+            <svg class="google-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#EA4335" d="M5.266 9.765A7.077 7.077 0 0 1 12 4.9a7.077 7.077 0 0 1 4.604 1.537 6.66 6.66 0 0 1 1.913 2.826c.35.71.556 1.424.556 2.138 0 .65-.1 1.287-.3 1.91H12v-3.77h4.104a3.98 3.98 0 0 0-1.717-2.612A5.21 5.21 0 0 0 12 6.904 5.206 5.206 0 0 0 7.627 8.5a5.21 5.21 0 0 0-1.098 1.827M5.266 9.765a7.077 7.077 0 0 0-1.28 3.39 6.995 6.995 0 0 0 12.014 6.879A7 7 0 0 0 18 12.9a7.077 7.077 0 0 0-4.604-1.537M18 12.9c-.7 0-1.374.135-2.01.392l2.633-2.633A5.21 5.21 0 0 0 12 6.904"/>
+                <path fill="#34A853" d="M3.99 12.223c0-1.174.234-2.318.685-3.39l-2.633 2.633A7.072 7.072 0 0 0 3.99 12.223"/>
+                <path fill="#4285F4" d="M6.986 15.13a5.21 5.21 0 0 0 2.633.687 5.21 5.21 0 0 0 3.39-1.28l-2.633-2.633a3.28 3.28 0 0 1-2.634-1.387"/>
+                <path fill="#FBBC04" d="M18 12.9a7 7 0 0 1-1.286 4.13 7.077 7.077 0 0 1-6.287 2.754c-1.174 0-2.318-.234-3.39-.685l2.633-2.633a5.21 5.21 0 0 0 2.633.687 5.21 5.21 0 0 0 3.39-1.28"/>
+            </svg>
+            Sign in with Google
+        </button>
+
+        <p class="login-footer">
+            Don't have an account? <a href="#signup">Create one</a>
+        </p>
+    </div>
+</div>
+
+<!-- Dashboard Page -->
+<div id="dashboardPage" class="dashboard-container" style="display:none;">
+    <div class="dashboard-header">
+        <h1>Dashboard</h1>
+        <div class="user-info">
+            <!-- Profile in header -->
+            <div class="profile-sidebar">
+                <button id="profileBtn" class="profile-avatar-btn">
+                    <div class="avatar-circle">👤</div>
+                </button>
+                <p class="profile-name" id="sidebarUserName">User</p>
+            </div>
+            
+            <span id="dashboardUserEmail"></span>
+            <button id="dashboardLogoutBtn" class="btn-logout">Logout</button>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="profile-modal" style="display: none;">
+        <div class="profile-modal-content">
+            <button class="modal-close-btn" id="closeProfileBtn">✕</button>
+            
+            <!-- Profile Info -->
+            <div class="profile-info-section">
+                <div class="profile-avatar-large">👤</div>
+                <h2 id="profileModalName">User</h2>
+                <p id="profileModalEmail">user@email.com</p>
+                <p class="login-time">Login: <span id="loginTimeDisplay">-</span></p>
+            </div>
+
+            <!-- Today's Performance Section with Calendar -->
+            <div class="performance-calendar-section">
+                <div class="calendar-wrapper">
+                    <div class="calendar-header">
+                        <h3>📅 Year 2026</h3>
+                    </div>
+                    <div class="calendar-months-grid" id="calendarGrid">
+                        <!-- 12 months will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Performance Stats Section -->
+                <div class="performance-stats-section">
+                    <h3>📊 <span id="selectedDateDisplay">Today's</span> Performance</h3>
+                    <div class="today-stats-grid">
+                        <div class="today-stat-card">
+                            <div class="today-stat-icon">⏱️</div>
+                            <div class="today-stat-content">
+                                <p class="today-stat-label">Focus Time</p>
+                                <p class="today-stat-value" id="todayFocusTime">0 min</p>
+                            </div>
+                        </div>
+                        <div class="today-stat-card">
+                            <div class="today-stat-icon">✅</div>
+                            <div class="today-stat-content">
+                                <p class="today-stat-label">Tasks Completed</p>
+                                <p class="today-stat-value" id="todayTasksCompleted">0</p>
+                            </div>
+                        </div>
+                        <div class="today-stat-card">
+                            <div class="today-stat-icon">🎯</div>
+                            <div class="today-stat-content">
+                                <p class="today-stat-label">Active Tasks</p>
+                                <p class="today-stat-value" id="todayActiveTasks">0</p>
+                            </div>
+                        </div>
+                        <div class="today-stat-card">
+                            <div class="today-stat-icon">🔥</div>
+                            <div class="today-stat-content">
+                                <p class="today-stat-label">Sessions Today</p>
+                                <p class="today-stat-value" id="todaySessionsCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tasks for Selected Date -->
+                    <div class="selected-date-tasks-section">
+                        <h4>📋 Tasks for <span id="selectedDateFormatted">Today</span></h4>
+                        <div class="date-tasks-list" id="selectedDateTasksList">
+                            <div class="empty-state-small">No tasks for this date</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="profile-stats-section">
+                <h3>Monthly Statistics</h3>
+                
+                <div class="charts-container">
+                    <!-- Pie Chart -->
+                    <div class="chart-box">
+                        <h4>Session Breakdown</h4>
+                        <canvas id="sessionPieChart" width="200" height="200"></canvas>
+                    </div>
+
+                    <!-- Bar Chart -->
+                    <div class="chart-box">
+                        <h4>Weekly Activity</h4>
+                        <canvas id="activityBarChart" width="250" height="150"></canvas>
+                    </div>
+                </div>
+
+                <!-- Detailed Stats -->
+                <div class="detailed-stats">
+                    <div class="stat-detail">
+                        <span class="stat-label">Total Sessions (Month)</span>
+                        <span class="stat-number" id="monthlySessionsNum">0</span>
+                    </div>
+                    <div class="stat-detail">
+                        <span class="stat-label">Total Focus Time (Month)</span>
+                        <span class="stat-number" id="monthlyFocusNum">0 hrs</span>
+                    </div>
+                    <div class="stat-detail">
+                        <span class="stat-label">Avg Session Length</span>
+                        <span class="stat-number" id="avgSessionNum">25 min</span>
+                    </div>
+                    <div class="stat-detail">
+                        <span class="stat-label">Current Streak</span>
+                        <span class="stat-number" id="streakNum">0 days</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h2>Welcome back, <span id="userName">User</span>! 👋</h2>
+            <p>It's time to focus and be productive</p>
+        </div>
+
+        <!-- Pomodoro Timer Section -->
+        <div class="timer-section">
+            <h3>Today's Pomodoro Session</h3>
+            <div class="timer-card-main">
+                <div class="timer-status">
+                    <p id="sessionStatusText">Work Session</p>
+                </div>
+                <div class="timer-display-large">
+                    <span id="timerMinutes">25</span>:<span id="timerSeconds">00</span>
+                </div>
+                <div class="timer-controls">
+                    <button id="dashStartBtn" class="btn-control btn-success">Start</button>
+                    <button id="dashPauseBtn" class="btn-control btn-warning">Pause</button>
+                    <button id="dashResetBtn" class="btn-control btn-danger">Reset</button>
+                </div>
+                <div class="timer-settings">
+                    <div class="setting-item">
+                        <label>Work (min):</label>
+                        <input type="number" id="dashWorkTime" value="25" min="1" max="60">
+                    </div>
+                    <div class="setting-item">
+                        <label>Break (min):</label>
+                        <input type="number" id="dashBreakTime" value="5" min="1" max="30">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stat-box">
+                <h4>Sessions Today</h4>
+                <p class="stat-value" id="sessionsTodayCount">0</p>
+            </div>
+            <div class="stat-box">
+                <h4>Focus Time</h4>
+                <p class="stat-value" id="focusTimeToday">0m</p>
+            </div>
+            <div class="stat-box">
+                <h4>Tasks Completed</h4>
+                <p class="stat-value" id="tasksCompletedCount">0</p>
+            </div>
+            <div class="stat-box">
+                <h4>Current Streak</h4>
+                <p class="stat-value" id="streakDays">0</p>
+            </div>
+        </div>
+
+        <!-- Tasks Section -->
+        <div class="tasks-section">
+            <div class="tasks-header">
+                <h3>📝 Today's Tasks</h3>
+                <button id="createTaskBtn" class="btn-action btn-primary">+ Add Task</button>
+            </div>
+
+            <!-- Task List -->
+            <div class="task-list" id="taskList">
+                <div class="empty-state">
+                    <p>No tasks yet. Create one to get started!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Task Modal -->
+        <div id="createTaskModal" class="task-modal" style="display: none;">
+            <div class="task-modal-content">
+                <div class="modal-header">
+                    <h2>Create New Task</h2>
+                    <button class="modal-close-btn" id="closeTaskModal">✕</button>
+                </div>
+
+                <form id="createTaskForm" class="task-form">
+                    <div class="form-group">
+                        <label for="taskName">Task Name *</label>
+                        <input type="text" id="taskName" name="taskName" placeholder="Enter task name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+                        <textarea id="taskDescription" name="taskDescription" placeholder="Enter task description" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskCategory">Category</label>
+                            <select id="taskCategory" name="taskCategory">
+                                <option value="work">Work</option>
+                                <option value="personal">Personal</option>
+                                <option value="learning">Learning</option>
+                                <option value="health">Health</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority" name="taskPriority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDueDate">Due Date</label>
+                            <input type="date" id="taskDueDate" name="taskDueDate">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancelTaskBtn" class="btn-cancel">Cancel</button>
+                        <button type="submit" class="btn-submit">Create Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="dashboard-actions">
+            <button id="goToTasksBtn" class="btn-action btn-primary">📋 Manage Tasks</button>
+            <button id="goToFullAppBtn" class="btn-action btn-secondary">⚙️ Full App</button>
+        </div>
+    </div>
+</div>
+
+<!-- Main App Page -->
+<div id="appPage" class="container" style="display:none;">
+    <div class="app-header">
+        <h1 class="app-title">Pomodoro Productivity App</h1>
+        <div class="user-info">
+            <span id="userEmail"></span>
+            <button id="logoutBtn" class="btn-logout">Logout</button>
+        </div>
+    </div>
+
+    <!-- Timer Card -->
+    <div class="card timer-card">
+        <h2>Focus Timer</h2>
+        <div class="timer-display">
+            <span id="minutes">25</span>:<span id="seconds">00</span>
+        </div>
+        <div class="controls">
+            <button id="startBtn">Start</button>
+            <button id="pauseBtn">Pause</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+        <div class="settings">
+            <label>Focus (min): <input type="number" id="focusTime" value="25"></label>
+            <label>Break (min): <input type="number" id="breakTime" value="5"></label>
+        </div>
+    </div>
+
+    <!-- Task Card -->
+    <div class="card task-card">
+        <h2>Tasks</h2>
+        <div class="task-filters">
+            <label>Filter by Category:
+                <select id="categoryFilter">
+                    <option value="All">All</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                </select>
+            </label>
+        </div>
+        <div class="add-task">
+            <input type="text" id="taskInput" placeholder="Add a new task">
+            <select id="taskCategory">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+            </select>
+            <select id="taskPriority">
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+            <button id="addTaskBtn">Add Task</button>
+        </div>
+        <div class="progress-bar">
+            <div id="progressFill"></div>
+        </div>
+        <ul id="taskList"></ul>
+    </div>
+
+    <!-- Stats Card -->
+    <div class="card stats-card">
+        <h2>Daily Focus Sessions Completed: <span id="sessionCount">0</span></h2>
+        <h2>Task Completion Streak: <span id="streakCount">0</span> Days</h2>
+        <h2>Total Focus Time Today: <span id="totalFocusTime">0</span> min</h2>
+        <h2>Total Break Time Today: <span id="totalBreakTime">0</span> min</h2>
+    </div>
+</div>
+
+<audio id="focusEndSound" src="https://www.soundjay.com/buttons/beep-07.wav"></audio>
+<audio id="breakEndSound" src="https://www.soundjay.com/buttons/beep-10.wav"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
